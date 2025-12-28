@@ -1,0 +1,372 @@
+/**
+ * Document Editor Styles
+ * Single continuous editor with visual page backgrounds
+ */
+
+.document-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #f9f9f7;
+  overflow: hidden;
+}
+
+.single-page-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ========== TOOLBAR ========== */
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  min-height: 56px;
+  gap: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.toolbar-section {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border-right: 1px solid #e0e0e0;
+}
+
+.toolbar-section:last-child {
+  border-right: none;
+  margin-left: auto;
+}
+
+.toolbar-title {
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: 0;
+  gap: 2px;
+}
+
+.document-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #202124;
+}
+
+.auto-save-indicator {
+  font-size: 11px;
+  color: #5f6368;
+}
+
+/* Toolbar Controls */
+.font-select,
+.size-select,
+.spacing-select,
+.heading-select {
+  padding: 6px 24px 6px 10px;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #202124;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  background-size: 16px;
+}
+
+.font-select { min-width: 120px; }
+.size-select { min-width: 60px; }
+.spacing-select { min-width: 80px; }
+.heading-select { min-width: 100px; }
+
+.font-select:hover,
+.size-select:hover,
+.spacing-select:hover,
+.heading-select:hover {
+  border-color: #1a73e8;
+}
+
+.font-select:focus,
+.size-select:focus,
+.spacing-select:focus,
+.heading-select:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.1);
+}
+
+.toolbar-section button {
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: #3c4043;
+  font-family: inherit;
+  min-width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.1s;
+  font-weight: 500;
+}
+
+.toolbar-section button:hover {
+  background: #f1f3f4;
+}
+
+.toolbar-section button.is-active {
+  background: #d3e3fd;
+  color: #1a73e8;
+}
+
+.toolbar-section button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========== EDITOR SCROLL AREA ========== */
+
+.editor-scroll-area {
+  flex: 1;
+  overflow: auto;
+  background: #f9f9f7; /* Light cream/beige like Google Docs */
+  padding: 40px 20px;
+}
+
+/* Container for pages and editor */
+.editor-container {
+  position: relative;
+  margin: 0 auto;
+}
+
+/* ========== PAGE BACKGROUNDS ========== */
+
+.pages-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-background {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background: white;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header zone - invisible but reserves space */
+.page-header-bg {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9pt;
+  color: #999;
+  background: white;
+}
+
+/* Content zone */
+.page-content-bg {
+  flex: 1;
+  background: white;
+}
+
+/* Footer zone - invisible but reserves space */
+.page-footer-bg {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9pt;
+  color: #999;
+  background: white;
+}
+
+/* ========== EDITOR CONTENT ========== */
+
+.editor-content-wrapper {
+  position: relative;
+  /* Top: 72px header + 24px margin = 96px */
+  /* Bottom: 72px footer + 24px margin = 96px */
+  /* Sides: 96px (1 inch margins) */
+  padding: 96px;
+  z-index: 10;
+}
+
+.editor-input {
+  outline: none;
+  min-height: 200px;
+  font-family: Arial, sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #202124;
+  caret-color: #000;
+}
+
+.editor-input:focus {
+  outline: none;
+}
+
+.editor-placeholder {
+  position: absolute;
+  top: 96px;
+  left: 96px;
+  color: #9aa0a6;
+  font-style: italic;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ========== TYPOGRAPHY ========== */
+
+.editor-paragraph {
+  margin: 0 0 12pt 0;
+}
+
+.editor-heading-h1 {
+  font-size: 20pt;
+  font-weight: 600;
+  margin: 18pt 0 12pt 0;
+  color: #202124;
+}
+
+.editor-heading-h2 {
+  font-size: 16pt;
+  font-weight: 600;
+  margin: 16pt 0 10pt 0;
+  color: #202124;
+}
+
+.editor-heading-h3 {
+  font-size: 14pt;
+  font-weight: 600;
+  margin: 14pt 0 8pt 0;
+  color: #202124;
+}
+
+.editor-text-bold {
+  font-weight: 700;
+}
+
+.editor-text-italic {
+  font-style: italic;
+}
+
+.editor-text-underline {
+  text-decoration: underline;
+}
+
+/* ========== LISTS ========== */
+
+.editor-list-ul,
+.editor-list-ol {
+  margin: 12pt 0;
+  padding-left: 24pt;
+}
+
+.editor-listitem {
+  margin-bottom: 6pt;
+}
+
+/* ========== TABLES ========== */
+
+.editor-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12pt 0;
+  border: 1px solid #dadce0;
+}
+
+.editor-table-cell {
+  border: 1px solid #dadce0;
+  padding: 8pt;
+  vertical-align: top;
+  min-width: 60px;
+}
+
+.editor-table-cell[data-header="true"] {
+  background: #f1f3f4;
+  font-weight: 600;
+}
+
+/* ========== PAGE BREAKS (CSS-BASED) ========== */
+
+/* Elements that start a new page get extra margin to push to next page */
+.starts-new-page {
+  margin-top: 164px !important; /* 72 footer + 20 visual gap + 72 header */
+  position: relative;
+}
+
+/* ========== SELECTION ========== */
+
+.editor-input ::selection {
+  background: #d3e3fd;
+}
+
+/* ========== SCROLLBAR ========== */
+
+.editor-scroll-area::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.editor-scroll-area::-webkit-scrollbar-track {
+  background: #f9f9f7;
+}
+
+.editor-scroll-area::-webkit-scrollbar-thumb {
+  background: #dadce0;
+  border-radius: 6px;
+  border: 3px solid #f9f9f7;
+}
+
+.editor-scroll-area::-webkit-scrollbar-thumb:hover {
+  background: #bdc1c6;
+}
+
+/* ========== PRINT ========== */
+
+@media print {
+  .editor-toolbar {
+    display: none;
+  }
+
+  .editor-scroll-area {
+    background: white;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .pages-background {
+    display: none;
+  }
+
+  .starts-new-page {
+    page-break-before: always;
+    margin-top: 0 !important;
+  }
+
+  .starts-new-page::before {
+    display: none;
+  }
+}

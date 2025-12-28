@@ -1,0 +1,61 @@
+.agent-status {
+  background: #FFF8EB;
+  border-radius: 2px;
+  padding: 12px;
+  border: 1px solid var(--vscode-border);
+}
+
+.agent-status h3 {
+  margin: 0 0 12px 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #7E7F9A;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  background: rgba(126, 127, 154, 0.03);
+  border-left: 2px solid transparent;
+}
+
+.status-label {
+  font-size: 12px;
+  color: var(--vscode-text-muted);
+  font-weight: 500;
+}
+
+.status-value {
+  font-size: 12px;
+  color: var(--vscode-text);
+}
+
+.status-value.processing {
+  color: var(--vscode-gold);
+  font-weight: 500;
+  animation: pulse 1.5s infinite;
+}
+
+.status-value.idle {
+  color: #4caf50;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
